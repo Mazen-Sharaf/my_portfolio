@@ -70,7 +70,7 @@ Values are validated in `src/config/env.ts`. In development they fall back to `h
 | Command             | Purpose                                             |
 | ------------------- | --------------------------------------------------- |
 | `npm run dev`       | Start the dev server                                |
-| `npm run build`     | Type-check and build to `dist/`                     |
+| `npm run build`     | Type-check and build to `docs/`                     |
 | `npm run preview`   | Serve the production build on http://localhost:4173 |
 | `npm run typecheck` | TypeScript only                                     |
 | `npm run lint`      | ESLint                                              |
@@ -89,10 +89,10 @@ Values are validated in `src/config/env.ts`. In development they fall back to `h
 
 ```bash
 cp .env.production.example .env.production   # then set the real URLs
-npm run build                                # outputs dist/
+npm run build                                # outputs docs/
 ```
 
-`dist/` is a static site and can be hosted on Netlify, Vercel, Cloudflare Pages, GitHub Pages, Nginx, etc. Because it is a client-side routed SPA, configure the host to **serve `index.html` for unknown paths** so `/projects/...` works on refresh:
+`docs/` is a static site and can be hosted on GitHub Pages. For Netlify, Vercel, Cloudflare Pages, Nginx, etc., configure the host to **serve `index.html` for unknown paths** so `/projects/...` works on refresh:
 
 - **Netlify:** already handled by `public/_redirects`
 - **Vercel:** add `vercel.json` with `{ "rewrites": [{ "source": "/(.*)", "destination": "/" }] }`
