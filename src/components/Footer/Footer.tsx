@@ -31,11 +31,16 @@ export function Footer() {
               </ExternalLink>
             </li>
           ))}
-          <li>
-            <ExternalLink href={env.msstackUrl} className="footer__text-link">
-              MSStack
-            </ExternalLink>
-          </li>
+          {env.msstackUrl && (
+            <li>
+              <ExternalLink
+                href={env.msstackUrl}
+                className="footer__text-link"
+              >
+                MSStack
+              </ExternalLink>
+            </li>
+          )}
         </ul>
         <p className="footer__copyright">
           © {year} {profile.fullName}

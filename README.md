@@ -58,12 +58,12 @@ Copy `.env.example` → `.env.development` and `.env.production.example` → `.e
 
 | Variable           | Required   | Description                                                                                                                     |
 | ------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `VITE_MSSTACK_URL` | yes (prod) | Absolute URL of the separately hosted MSStack website. Used by the navbar, mobile menu, footer and the "Visit MSStack" section. |
+| `VITE_MSSTACK_URL` | no           | Absolute URL of the separately hosted MSStack website. Its navbar, mobile menu, footer and promo links stay hidden until configured. |
 | `VITE_SITE_URL`    | yes (prod) | Public URL of the portfolio, used for canonical / Open Graph URLs.                                                              |
 
 Values are validated in `src/config/env.ts`. In development they fall back to `http://localhost:5174` / `http://localhost:5173`; **a production build fails** if they are missing or invalid.
 
-> `VITE_*` variables are embedded into the client bundle at build time. Never put secrets in them.
+> `VITE_*` variables are embedded into the client bundle at build time. Never put secrets in them. The GitHub Pages workflow sets `VITE_SITE_URL` directly; when MSStack is ready, add `VITE_MSSTACK_URL` as a repository variable.
 
 ## Scripts
 
@@ -81,6 +81,7 @@ Values are validated in `src/config/env.ts`. In development they fall back to `h
 0
 
 - **MSStack link** — always a plain `<a target="_blank" rel="noopener noreferrer">` to `VITE_MSSTACK_URL`; it never creates a route inside the portfolio.
+- **MSStack availability** — the external links and homepage promo are omitted until `VITE_MSSTACK_URL` is configured.
 - **Projects** — `src/data/projects.ts` holds the four projects. Only names/categories have been provided, so summaries are neutral placeholders and `details` is undefined; `/projects/:slug` then shows a "case study coming soon" state. To publish a case study, fill in `details` (overview, sections, optional repository URL) and `technologies` for that project — no component changes needed.
 - **Animations** — CSS transitions triggered by a small `IntersectionObserver` hook; everything is disabled under `prefers-reduced-motion`.
 - **Accessibility** — skip link, semantic landmarks, `aria-current` on the active nav item, native `<dialog>` mobile menu (focus trap + Esc), visible focus rings, AA colour contrast (verified with axe-core: 0 violations).

@@ -1,7 +1,6 @@
 /**
  * Central access point for build-time environment variables.
- * Values are validated once so a misconfigured deployment fails loudly
- * instead of shipping a broken "Visit MSStack" link.
+ * Configured URLs are validated once instead of reaching the UI malformed.
  */
 function readUrl(name: keyof ImportMetaEnv, fallback: string): string {
   const raw = import.meta.env[name]?.trim();
@@ -15,6 +14,15 @@ function readUrl(name: keyof ImportMetaEnv, fallback: string): string {
     return fallback;
   }
 
+  return parseUrl(name, raw);
+}
+
+function readOptionalUrl(name: keyof ImportMetaEnv): string | undefined {
+  const raw = import.meta.env[name]?.trim();
+  return raw ? parseUrl(name, raw) : undefined;
+}
+
+function parseUrl(name: keyof ImportMetaEnv, raw: string): string {
   try {
     const url = new URL(raw);
     if (url.protocol !== "http:" && url.protocol !== "https:") {
@@ -29,6 +37,6 @@ function readUrl(name: keyof ImportMetaEnv, fallback: string): string {
 }
 
 export const env = {
-  msstackUrl: readUrl("VITE_MSSTACK_URL", "http://localhost:5174"), //incomming
+  msstackUrl: readOptionalUrl("VITE_MSSTACK_URL"),
   siteUrl: readUrl("VITE_SITE_URL", "http://localhost:5173"),
 } as const;

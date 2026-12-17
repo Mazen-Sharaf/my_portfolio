@@ -36,15 +36,17 @@ export function Navbar() {
           ))}
         </ul>
 
-        <a
-          className="navbar__cta"
-          href={env.msstackUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          MSStack <ArrowUpRight size={16} aria-hidden="true" />
-          <span className="visually-hidden"> (opens in a new tab)</span>
-        </a>
+        {env.msstackUrl && (
+          <a
+            className="navbar__cta"
+            href={env.msstackUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            MSStack <ArrowUpRight size={16} aria-hidden="true" />
+            <span className="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        )}
 
         <button
           type="button"

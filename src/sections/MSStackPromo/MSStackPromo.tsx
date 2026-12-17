@@ -6,6 +6,10 @@ import "./MSStackPromo.css";
 
 /** Promotes the independently hosted MSStack website. Never an internal route. */
 export function MSStackPromo() {
+  if (!env.msstackUrl) {
+    return null;
+  }
+
   return (
     <section className="msstack-promo" aria-labelledby="msstack-promo-heading">
       <div className="container">

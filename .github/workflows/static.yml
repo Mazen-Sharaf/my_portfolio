@@ -29,7 +29,7 @@ jobs:
       - run: npm run build
         env:
           VITE_MSSTACK_URL: ${{ vars.VITE_MSSTACK_URL }}
-          VITE_SITE_URL: ${{ vars.VITE_SITE_URL }}
+          VITE_SITE_URL: https://mazen-sharaf.github.io/my_portfolio
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

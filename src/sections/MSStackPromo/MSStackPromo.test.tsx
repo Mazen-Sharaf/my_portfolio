@@ -4,8 +4,16 @@ import { renderWithRouter } from "@/test/renderWithRouter";
 import { MSStackPromo } from "./MSStackPromo";
 
 describe("MSStackPromo", () => {
-  it("links to the configured, externally hosted MSStack site in a new tab", () => {
+  it("stays hidden until an MSStack URL is configured", () => {
     renderWithRouter(<MSStackPromo />);
+
+    if (!env.msstackUrl) {
+      expect(
+        screen.queryByRole("link", { name: /visit msstack/i }),
+      ).not.toBeInTheDocument();
+      return;
+    }
+
     const link = screen.getByRole("link", { name: /visit msstack/i });
     expect(link).toHaveAttribute("href", env.msstackUrl);
     expect(link).toHaveAttribute("target", "_blank");

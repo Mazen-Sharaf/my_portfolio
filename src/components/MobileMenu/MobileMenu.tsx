@@ -67,16 +67,18 @@ export function MobileMenu({ id, isOpen, onClose, activeId }: MobileMenuProps) {
         </ul>
       </nav>
 
-      <a
-        className="mobile-menu__cta"
-        href={env.msstackUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={onClose}
-      >
-        Visit MSStack <ArrowUpRight size={18} aria-hidden="true" />
-        <span className="visually-hidden"> (opens in a new tab)</span>
-      </a>
+      {env.msstackUrl && (
+        <a
+          className="mobile-menu__cta"
+          href={env.msstackUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={onClose}
+        >
+          Visit MSStack <ArrowUpRight size={18} aria-hidden="true" />
+          <span className="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      )}
     </dialog>
   );
 }
