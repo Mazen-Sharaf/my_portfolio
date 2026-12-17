@@ -97,3 +97,4 @@ npm run build                                # outputs dist/
 - **Netlify:** already handled by `public/_redirects`
 - **Vercel:** add `vercel.json` with `{ "rewrites": [{ "source": "/(.*)", "destination": "/" }] }`
 - **Nginx:** `try_files $uri /index.html;`
+- **GitHub Pages:** Vite assets and React Router use the `/my_portfolio/` base path. Use GitHub Actions to build and deploy `dist/`; project pages do not provide SPA rewrites for refreshing nested routes.
