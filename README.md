@@ -1,5 +1,7 @@
 # MS Portfolio
 
+**Live site:** [mazen-sharaf.github.io/my_portfolio](https://mazen-sharaf.github.io/my_portfolio/)
+
 My personal portfolio — Fullstack Software Engineer / student at VIA University College.
 
 A static single-page application built with React, TypeScript and Vite.
