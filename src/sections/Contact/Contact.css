@@ -1,0 +1,10 @@
+.contact__grid {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 44rem) {
+  .contact__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

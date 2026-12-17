@@ -1,0 +1,105 @@
+.timeline {
+  --timeline-marker-size: 2.25rem;
+  --timeline-line-x: calc(var(--timeline-marker-size) / 2);
+
+  position: relative;
+  display: grid;
+  gap: var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+/* The vertical rail */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: var(--space-2);
+  bottom: var(--space-2);
+  left: var(--timeline-line-x);
+  width: 1px;
+  background: linear-gradient(
+    180deg,
+    var(--color-primary) 0%,
+    var(--color-border-strong) 35%,
+    transparent 100%
+  );
+  transform: translateX(-50%);
+}
+
+.timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--timeline-marker-size) 1fr;
+  gap: var(--space-4);
+  opacity: 0;
+  transform: translateX(-12px);
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out);
+}
+
+.timeline__item.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.timeline__marker {
+  position: relative;
+  z-index: var(--z-base);
+  display: grid;
+  place-items: center;
+  width: var(--timeline-marker-size);
+  height: var(--timeline-marker-size);
+  margin-top: var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  background: var(--color-bg);
+  color: var(--color-primary);
+}
+
+.timeline__card {
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+  transition:
+    border-color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.timeline__item:hover .timeline__card {
+  border-color: var(--color-border-strong);
+  transform: translateY(-2px);
+}
+
+.timeline__date {
+  margin-bottom: var(--space-2);
+  color: var(--color-primary);
+}
+
+.timeline__title {
+  font-size: var(--font-size-md);
+}
+
+.timeline__organisation {
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+.timeline__subtitle {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.timeline__description {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline__item {
+    opacity: 1;
+    transform: none;
+  }
+}

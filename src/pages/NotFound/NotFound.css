@@ -1,0 +1,17 @@
+.not-found {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  padding-block: var(--space-10);
+}
+
+.not-found__title {
+  font-size: var(--font-size-2xl);
+}
+
+.not-found__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: var(--font-weight-semibold);
+}

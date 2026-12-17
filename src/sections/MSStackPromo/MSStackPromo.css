@@ -1,0 +1,47 @@
+.msstack-promo {
+  padding-bottom: var(--section-padding-block);
+}
+
+.msstack-promo__card {
+  position: relative;
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+  padding: clamp(var(--space-6), 4vw, var(--space-9));
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(
+      ellipse 70% 120% at 100% 0%,
+      var(--color-secondary-soft),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 120% at 0% 100%,
+      var(--color-primary-soft),
+      transparent 60%
+    ),
+    var(--color-surface-raised);
+}
+
+.msstack-promo__eyebrow {
+  margin-bottom: var(--space-3);
+  color: var(--color-primary);
+}
+
+.msstack-promo__title {
+  max-width: 24ch;
+  font-size: var(--font-size-xl);
+}
+
+.msstack-promo__lead {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 48rem) {
+  .msstack-promo__card {
+    grid-template-columns: 1fr auto;
+  }
+}

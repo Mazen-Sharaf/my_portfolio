@@ -1,0 +1,10 @@
+.languages__list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 48rem) {
+  .languages__list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

@@ -1,0 +1,8 @@
+.section {
+  padding-block: var(--section-padding-block);
+}
+
+.section--raised {
+  background: var(--color-surface);
+  border-block: 1px solid var(--color-border);
+}

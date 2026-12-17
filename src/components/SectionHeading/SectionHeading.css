@@ -1,0 +1,29 @@
+.section-heading {
+  max-width: var(--container-narrow);
+  margin-bottom: var(--space-8);
+}
+
+.section-heading__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  color: var(--color-primary);
+}
+
+.section-heading__eyebrow::before {
+  content: "";
+  width: 1.5rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.section-heading__title {
+  font-size: var(--font-size-2xl);
+}
+
+.section-heading__intro {
+  margin-top: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-md);
+}
